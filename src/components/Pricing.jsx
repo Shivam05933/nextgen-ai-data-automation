@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import SvgIcon from "./SvgIcon.jsx";
+import SpotlightGrid from "./SpotlightGrid.jsx";
 
 const plans = [
   { name: "Starter", baseUsd: 99, description: "For focused teams proving high-value automations.", features: ["5 workflows", "10k operations", "Email support"] },
@@ -85,9 +86,9 @@ export default function Pricing() {
           </fieldset>
         </header>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <SpotlightGrid className="mt-10 grid gap-4 lg:grid-cols-3">
           {plans.map((plan, index) => (
-            <article key={plan.name} className="rounded-lg border border-armory-border bg-armory-secondary/40 p-6 shadow-premium">
+            <article key={plan.name} data-spotlight-card className="spotlight-card rounded-lg border border-armory-border bg-armory-secondary/40 p-6 shadow-premium">
               <h3 className="text-2xl font-black text-armory-text">{plan.name}</h3>
               <p className="mt-3 min-h-14 leading-7 text-armory-muted">{plan.description}</p>
               <p className="mt-8">
@@ -110,7 +111,7 @@ export default function Pricing() {
               </ul>
             </article>
           ))}
-        </div>
+        </SpotlightGrid>
       </div>
     </section>
   );

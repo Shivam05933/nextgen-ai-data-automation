@@ -64,6 +64,60 @@ select {
   animation: draw-wave 480ms ease-out forwards;
 }
 
+.spotlight-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 200, 1, 0.72),
+    rgba(255, 153, 50, 0.28) 34%,
+    transparent 62%
+  );
+  transition: opacity 180ms ease-out;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:focus-within::before {
+  opacity: 1;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms ease-out;
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-reveal-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -98,5 +152,10 @@ select {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
   }
 }

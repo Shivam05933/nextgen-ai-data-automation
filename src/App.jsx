@@ -8,6 +8,7 @@ import Pricing from "./components/Pricing.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 import FAQ from "./components/FAQ.jsx";
 import Footer from "./components/Footer.jsx";
+import ScrollReveal from "./components/ScrollReveal.jsx";
 
 export default function App() {
   return (
@@ -15,12 +16,24 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Stats />
-        <Features />
-        <Integrations />
-        <Pricing />
-        <Testimonials />
-        <FAQ />
+        <ScrollReveal as="div">
+          <Stats />
+        </ScrollReveal>
+        <ScrollReveal as="div">
+          <Features />
+        </ScrollReveal>
+        <ScrollReveal as="div">
+          <Integrations />
+        </ScrollReveal>
+        <ScrollReveal as="div">
+          <Pricing />
+        </ScrollReveal>
+        <ScrollReveal as="div">
+          <Testimonials />
+        </ScrollReveal>
+        <ScrollReveal as="div">
+          <FAQ />
+        </ScrollReveal>
       </main>
       <Footer />
     </>

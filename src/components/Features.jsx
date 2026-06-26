@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import SvgIcon from "./SvgIcon.jsx";
+import SpotlightGrid from "./SpotlightGrid.jsx";
 
 const features = [
   {
@@ -59,16 +60,17 @@ export default function Features() {
           <h2 className="mt-4 text-4xl font-black text-armory-text md:text-6xl">A command layer for automated data work.</h2>
         </header>
 
-        <div className="mt-10 hidden grid-cols-6 gap-4 md:grid" onPointerMove={trackPointer}>
+        <SpotlightGrid className="mt-10 hidden grid-cols-6 gap-4 md:grid" onPointerMove={trackPointer}>
           {features.map((feature, index) => (
             <article
               key={feature.title}
               data-feature-index={index}
+              data-spotlight-card
               onMouseEnter={() => setActive(index)}
               onPointerEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
               tabIndex={0}
-              className={`group min-h-[330px] rounded-lg border border-armory-border bg-armory-secondary/42 p-6 shadow-premium transition duration-300 ease-in-out hover:-translate-y-1 hover:scale-[1.015] hover:border-armory-cta/70 ${
+              className={`spotlight-card group min-h-[330px] rounded-lg border border-armory-border bg-armory-secondary/42 p-6 shadow-premium transition duration-300 ease-in-out hover:-translate-y-1 hover:scale-[1.015] hover:border-armory-cta/70 ${
                 index === 0 ? "col-span-3" : index === 1 ? "col-span-3" : "col-span-6"
               }`}
             >
@@ -81,7 +83,7 @@ export default function Features() {
               <div className="mt-10 h-24 rounded-md border border-armory-border bg-premium-grid bg-[length:18px_18px] opacity-90 transition duration-200 ease-out group-hover:border-armory-accent/80" />
             </article>
           ))}
-        </div>
+        </SpotlightGrid>
 
         <div className="mt-10 space-y-3 md:hidden">
           {features.map((feature, index) => {
